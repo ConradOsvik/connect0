@@ -23,7 +23,15 @@ uv run python -m connect0.train
 
 After each iteration, the network plays 100 games against the plain search from the website. The score is its share of the points: 50% means they are equally strong. The network gets 100 simulations per move and the plain search gets 10,000.
 
-Every iteration is saved to `out/` as an ONNX file for the browser. Run with `--help` to see the settings.
+Every iteration is saved to `out/` as an ONNX file. Run with `--help` to see the settings.
+
+## Put it on the website
+
+```sh
+uv run python -m connect0.publish 0 5 10 20 40
+```
+
+This converts those iterations into small files that the engine reads directly, and copies them to `apps/web`. The slider's steps are listed in `LEVELS` in `apps/web/src/lib/game.svelte.ts`.
 
 ## Files
 
@@ -32,3 +40,4 @@ Every iteration is saved to `out/` as an ONNX file for the browser. Run with `--
 - `replay.py`: remembers recent positions to train on
 - `train.py`: the training loop
 - `export.py`: saves the network as ONNX
+- `publish.py`: converts ONNX files for the website

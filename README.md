@@ -1,8 +1,11 @@
 # ConnectZero
 
-Four in a row against a Monte Carlo tree search, running entirely in your browser. You can watch it weigh every move as it thinks.
+Four in a row against an AI that taught itself the game, running entirely in your browser. You can watch it weigh every move as it thinks.
 
-The engine only knows the rules. It judges moves by playing them out in simulated games, with no opening book and no hand-written strategy.
+There are two opponents, and neither has an opening book or hand-written strategy:
+
+- **Neural network:** learned by playing itself, starting from only the rules. A slider picks how much training it has had.
+- **Plain search:** never learns, and judges moves by finishing thousands of games at random.
 
 ## Development
 
