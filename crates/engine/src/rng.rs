@@ -18,4 +18,9 @@ impl Rng {
     pub fn below(&mut self, n: u32) -> u32 {
         (((self.next() >> 32) * u64::from(n)) >> 32) as u32
     }
+
+    /// A number above 0 and up to 1.
+    pub fn unit(&mut self) -> f32 {
+        ((self.next() >> 40) + 1) as f32 / (1 << 24) as f32
+    }
 }

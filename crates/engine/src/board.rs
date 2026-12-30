@@ -76,6 +76,22 @@ impl Board {
         })
     }
 
+    /// The network's input: one 6x7 plane with the mover's discs, then one with
+    /// the opponent's. Row 0 is the bottom row.
+    pub fn planes(&self) -> [f32; 2 * ROWS * COLS] {
+        let mut planes = [0.0; 2 * ROWS * COLS];
+        for (plane, discs) in [self.mover, self.mover ^ self.all].into_iter().enumerate() {
+            for row in 0..ROWS {
+                for col in 0..COLS {
+                    if discs >> (col * STRIDE + row) & 1 == 1 {
+                        planes[(plane * ROWS + row) * COLS + col] = 1.0;
+                    }
+                }
+            }
+        }
+        planes
+    }
+
     /// Every cell that is part of a winning line, as `col * 7 + row` bits.
     pub fn winning_cells(&self) -> u64 {
         let discs = self.mover ^ self.all;

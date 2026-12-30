@@ -1,4 +1,4 @@
-use engine::{Board, COLS, Search, Status};
+use engine::{Board, COLS, Evaluation, GuidedSearch, Search, Status};
 
 fn board(moves: &[usize]) -> Board {
     let mut board = Board::default();
@@ -130,4 +130,61 @@ fn thinking_longer_plays_better() {
         }
     }
     assert!(wins >= 16, "strong player only won {wins} of 20");
+}
+
+/// Searches with a network that knows nothing, so only the tree can find moves.
+fn guided(moves: &[usize], simulations: u32) -> [u32; COLS] {
+    let mut search = GuidedSearch::new(board(moves));
+    while search.next_position(simulations).is_some() {
+        search.evaluate(&Evaluation {
+            policy: [1.0; COLS],
+            win_rate: 0.5,
+        });
+    }
+    assert_eq!(search.visits(), simulations);
+    search.column_visits()
+}
+
+fn most_visited(visits: [u32; COLS]) -> usize {
+    (0..COLS).max_by_key(|&col| visits[col]).unwrap()
+}
+
+#[test]
+fn guided_search_takes_a_win() {
+    assert_eq!(most_visited(guided(&[0, 6, 1, 6, 2, 5], 200)), 3);
+}
+
+#[test]
+fn guided_search_blocks_a_loss() {
+    assert_eq!(most_visited(guided(&[0, 6, 1, 6, 2], 400)), 3);
+}
+
+#[test]
+fn guided_search_skips_full_columns() {
+    let visits = guided(&[3, 3, 3, 3, 3, 3], 200);
+    assert_eq!(visits[3], 0);
+    // The first simulation evaluates the root itself.
+    assert_eq!(visits.iter().sum::<u32>(), 199);
+}
+
+#[test]
+fn guided_search_follows_the_policy() {
+    let mut search = GuidedSearch::new(Board::default());
+    while search.next_position(50).is_some() {
+        let mut policy = [0.01; COLS];
+        policy[5] = 1.0;
+        search.evaluate(&Evaluation {
+            policy,
+            win_rate: 0.5,
+        });
+    }
+    assert_eq!(most_visited(search.column_visits()), 5);
+}
+
+#[test]
+fn planes_show_the_mover_first() {
+    // Column 2 was played first, so its owner is to move again.
+    let planes = board(&[2, 4]).planes();
+    let set: Vec<usize> = (0..planes.len()).filter(|&i| planes[i] == 1.0).collect();
+    assert_eq!(set, [2, 6 * 7 + 4]);
 }
