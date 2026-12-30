@@ -1,0 +1,20 @@
+[project]
+name = "connect0"
+version = "0.1.0"
+description = "Teaches ConnectZero to play by letting it play itself"
+authors = [{ name = "Conrad Osvik" }]
+requires-python = ">=3.13"
+dependencies = ["connect0-engine", "numpy>=2.6", "onnx>=1.24", "onnxscript>=0.7.2", "torch>=2.16"]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+connect0-engine = { path = "../crates/engine-py" }
+
+[dependency-groups]
+dev = ["onnxruntime>=1.32", "pytest>=9.2.0", "ruff>=0.17.8"]
+
+[tool.ruff]
+line-length = 100

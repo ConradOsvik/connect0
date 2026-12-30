@@ -1,0 +1,3 @@
+# Lets editors opened at the repo root find the Python packages.
+[environment]
+python = "training/.venv"
