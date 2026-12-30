@@ -1,4 +1,5 @@
 use crate::board::{Board, COLS, Status};
+use crate::mcts::ColumnStats;
 use crate::rng::Rng;
 
 /// How strongly PUCT favours moves the network likes but the search has rarely tried.
@@ -97,6 +98,32 @@ impl GuidedSearch {
         self.nodes[0].children.map(|child| match child {
             NONE => 0,
             child => self.nodes[child as usize].visits,
+        })
+    }
+
+    /// `None` for a column that is full or has not been tried.
+    pub fn column(&self, col: usize) -> Option<ColumnStats> {
+        let child = *self.nodes[0].children.get(col)?;
+        (child != NONE).then(|| {
+            let node = &self.nodes[child as usize];
+            ColumnStats {
+                visits: node.visits,
+                win_rate: node.score / node.visits as f32,
+            }
+        })
+    }
+
+    /// The line of play the search considers most likely, best move first.
+    pub fn expected_line(&self) -> impl Iterator<Item = usize> {
+        let mut node = 0;
+        std::iter::from_fn(move || {
+            let children = self.nodes[node].children;
+            let (col, child) = (0..COLS)
+                .map(|col| (col, children[col] as usize))
+                .filter(|&(_, child)| child != NONE as usize)
+                .max_by_key(|&(_, child)| self.nodes[child].visits)?;
+            node = child;
+            Some(col)
         })
     }
 

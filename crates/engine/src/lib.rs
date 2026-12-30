@@ -4,9 +4,11 @@
 mod board;
 mod guided;
 mod mcts;
+mod network;
 mod rng;
 
 pub use board::{Board, COLS, ROWS, Status};
 pub use guided::{Evaluation, GuidedSearch};
 pub use mcts::{ColumnStats, Search};
+pub use network::Network;
 pub use rng::Rng;
