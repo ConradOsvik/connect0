@@ -1,8 +1,16 @@
 <script lang="ts">
-  import { STRENGTHS } from "./game.svelte.ts";
   import { springTo } from "./motion.ts";
 
-  let { value = $bindable() }: { value: number } = $props();
+  interface Props {
+    /** Index into `levels`. */
+    value: number;
+    levels: Array<number>;
+    label: string;
+    /** What the numbers count, for screen readers. */
+    unit: string;
+  }
+
+  let { value = $bindable(), levels, label, unit }: Props = $props();
 
   const full = new Intl.NumberFormat("en");
   const short = new Intl.NumberFormat("en", { notation: "compact" });
@@ -10,30 +18,30 @@
   let track: HTMLElement;
 
   $effect(() => {
-    springTo(track, "--progress", String(value / (STRENGTHS.length - 1)));
+    springTo(track, "--progress", String(value / (levels.length - 1)));
   });
 </script>
 
 <div class="slider" bind:this={track}>
   <div class="track">
     <span class="fill"></span>
-    {#each STRENGTHS as games, index (games)}
-      <span class="notch" style:--at={index / (STRENGTHS.length - 1)}></span>
+    {#each levels as level, index (level)}
+      <span class="notch" style:--at={index / (levels.length - 1)}></span>
     {/each}
     <span class="thumb"></span>
   </div>
   <input
     type="range"
     min="0"
-    max={STRENGTHS.length - 1}
+    max={levels.length - 1}
     bind:value
-    aria-label="Strength"
-    aria-valuetext="{full.format(STRENGTHS[value])} simulated games per move"
+    aria-label={label}
+    aria-valuetext="{full.format(levels[value])} {unit}"
   />
   <div class="scale" aria-hidden="true">
-    {#each STRENGTHS as games, index (games)}
-      <span class={{ current: index === value }} style:--at={index / (STRENGTHS.length - 1)}>
-        {short.format(games)}
+    {#each levels as level, index (level)}
+      <span class={{ current: index === value }} style:--at={index / (levels.length - 1)}>
+        {short.format(level)}
       </span>
     {/each}
   </div>
@@ -42,7 +50,7 @@
 <style>
   .slider {
     --thumb: 2.5rem;
-    /* Matches the default strength until the first animation runs. */
+    /* Matches the default level until the first animation runs. */
     --progress: 0.5;
     position: relative;
     max-width: 24rem;
@@ -85,7 +93,7 @@
     background: var(--board);
   }
 
-  /* The engine's own disc, so the slider reads as its strength. */
+  /* The engine's own disc, so the slider reads as its level. */
   .thumb {
     --at: var(--progress);
     width: var(--thumb);

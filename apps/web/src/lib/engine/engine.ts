@@ -34,11 +34,15 @@ export function cellId(col: number, row: number): number {
 }
 
 interface EngineExports {
+  memory: WebAssembly.Memory;
+  prepare_network(size: number): number;
+  load_network(): number;
   reset(): void;
   play(col: number): number;
   status(): number;
   winning_cells(): bigint;
   start_search(seed: number): void;
+  start_network_search(): void;
   search(simulations: number): void;
   column_visits(col: number): number;
   column_win_rate(col: number): number;
@@ -72,6 +76,21 @@ export class Engine {
     return { status, winningCells };
   }
 
+  /** Loads a file from `networks/`, replacing the current network. */
+  loadNetwork(file: ArrayBuffer): void {
+    const address = this.#wasm.prepare_network(file.byteLength);
+    new Uint8Array(this.#wasm.memory.buffer).set(new Uint8Array(file), address);
+    if (!this.#wasm.load_network()) {
+      throw new Error("Not a valid network file");
+    }
+  }
+
+  /** Thinks with the loaded network. The game must not be over. */
+  startNetworkSearch(): void {
+    this.#wasm.start_network_search();
+  }
+
+  /** Thinks by finishing games with random moves. */
   startSearch(seed: number): void {
     this.#wasm.start_search(seed);
   }

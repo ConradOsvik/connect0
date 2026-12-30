@@ -34,3 +34,20 @@ test("analyses a position", () => {
   const shares = analysis.columns.map((column) => column?.share ?? 0);
   expect(shares.reduce((sum, share) => sum + share, 0)).toBeCloseTo(1);
 });
+
+test("thinks with a trained network", async () => {
+  const file = await readFile(new URL("networks/040.bin", import.meta.url));
+  engine.loadNetwork(new Uint8Array(file).buffer);
+  engine.setPosition([0, 6, 1, 6, 2]);
+  engine.startNetworkSearch();
+  engine.search(100);
+
+  const analysis = engine.analysis();
+  // The first simulation looks at the position itself.
+  expect(analysis.simulations).toBe(99);
+  expect(analysis.bestColumn).toBe(3);
+});
+
+test("rejects a broken network", () => {
+  expect(() => engine.loadNetwork(new ArrayBuffer(100))).toThrow("Not a valid network");
+});

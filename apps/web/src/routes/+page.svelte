@@ -2,10 +2,10 @@
   import { onMount } from "svelte";
   import Board from "#lib/Board.svelte";
   import Duel from "#lib/Duel.svelte";
-  import { Game } from "#lib/game.svelte.ts";
+  import { Game, LEVELS } from "#lib/game.svelte.ts";
   import Info from "#lib/Info.svelte";
+  import LevelSlider from "#lib/LevelSlider.svelte";
   import { pushable } from "#lib/motion.ts";
-  import StrengthSlider from "#lib/StrengthSlider.svelte";
 
   const game = new Game();
   onMount(() => game.start());
@@ -42,9 +42,9 @@
 <main>
   <header>
     <h1>connect0</h1>
-    <Info label="How connect0 decides">
-      It only knows the rules. Before each move it plays out thousands of games, focusing on the
-      columns that win most. This is called Monte Carlo tree search.
+    <Info label="About connect0">
+      Play against an AI that taught itself the game from nothing but the rules. It all runs in your
+      browser.
     </Info>
   </header>
 
@@ -80,12 +80,49 @@
       <Duel chance={game.chance} />
     </section>
 
-    <section>
-      <h2>
-        Strength
-        <Info label="About strength">How many games it plays out before each move.</Info>
-      </h2>
-      <StrengthSlider bind:value={game.strength} />
+    <section class="opponent">
+      <div>
+        <h2 id="opponent">Opponent</h2>
+        <div class="choice" role="radiogroup" aria-labelledby="opponent">
+          <label>
+            <input type="radio" value="network" bind:group={game.opponent} />Neural network
+          </label>
+          <label>
+            <input type="radio" value="search" bind:group={game.opponent} />Plain search
+          </label>
+        </div>
+      </div>
+      <div>
+        {#if game.opponent === "network"}
+          <h2>
+            Training
+            <Info label="About training">
+              Rounds of practice against itself, about 700 games each. At 0 it knows only the rules.
+              It looks at 100 positions before each move.
+            </Info>
+          </h2>
+          <LevelSlider
+            bind:value={game.level}
+            levels={LEVELS.network}
+            label="Training"
+            unit="rounds of practice"
+          />
+        {:else}
+          <h2>
+            Simulated games
+            <Info label="About simulated games">
+              It never learns. Before each move it plays out this many games with random moves, and
+              picks the column that wins most.
+            </Info>
+          </h2>
+          <LevelSlider
+            bind:value={game.level}
+            levels={LEVELS.search}
+            label="Simulated games"
+            unit="simulated games per move"
+          />
+        {/if}
+      </div>
     </section>
 
     <section class="toggles" aria-label="Hints">
@@ -204,25 +241,67 @@
     }
   }
 
+  .opponent {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .choice {
+    display: flex;
+    max-width: 24rem;
+    padding: 0.25rem;
+    border-radius: 0.875rem;
+    background: var(--hole);
+  }
+
+  .choice label {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+
+  .choice label:hover {
+    color: var(--text);
+  }
+
+  .choice label:has(:checked) {
+    color: var(--base);
+    background: var(--coral);
+  }
+
+  .choice label:has(:focus-visible) {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  .choice input {
+    position: absolute;
+    opacity: 0;
+  }
+
   .toggles {
     display: grid;
     gap: 0.75rem;
   }
 
   .toggles div,
-  label {
+  .toggles label {
     display: flex;
     align-items: center;
     gap: 0.75rem;
   }
 
-  label {
+  .toggles label {
     font-weight: 600;
     cursor: pointer;
   }
 
   /* A switch with a disc for a knob. */
-  input {
+  .toggles input {
     appearance: none;
     flex: none;
     width: 3.25rem;
@@ -234,7 +313,7 @@
     cursor: pointer;
   }
 
-  input::before {
+  .toggles input::before {
     content: "";
     display: block;
     width: 1.375rem;
@@ -246,7 +325,7 @@
       background-color 120ms;
   }
 
-  input:checked::before {
+  .toggles input:checked::before {
     background: var(--yellow);
     translate: 1.375rem 0;
   }
@@ -331,7 +410,7 @@
       animation: none;
     }
 
-    input::before {
+    .toggles input::before {
       transition: none;
     }
   }

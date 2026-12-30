@@ -1,10 +1,18 @@
 import { COLS, ROWS } from "./engine/engine.ts";
 import type { Analysis, Outcome } from "./engine/engine.ts";
-import type { Reply, Request } from "./engine/worker.ts";
+import type { Reply, Request, Thinker } from "./engine/worker.ts";
 import EngineWorker from "./engine/worker.ts?worker";
 
-/** Simulated games per move, from beatable to strong. */
-export const STRENGTHS = [100, 1000, 10_000, 100_000, 1_000_000];
+export type Opponent = "network" | "search";
+
+/** What the slider picks from: rounds of training, or simulated games per move. */
+export const LEVELS: Record<Opponent, Array<number>> = {
+  network: [0, 5, 10, 20, 40],
+  search: [100, 1000, 10_000, 100_000, 1_000_000],
+};
+
+/** The same as in training. */
+const NETWORK_SIMULATIONS = 100;
 
 /** Simulated games used to analyse the visitor's own options. */
 const HINT_SIMULATIONS = 200_000;
@@ -25,7 +33,9 @@ export interface Disc {
 export class Game {
   moves = $state.raw<Array<number>>([]);
   humanStarts = $state(true);
-  strength = $state(2);
+  opponent = $state<Opponent>("network");
+  /** Index into `LEVELS`. */
+  level = $state(2);
   outcome = $state.raw<Outcome>(ONGOING);
   analysis = $state.raw<Analysis | null>(null);
   failed = $state(false);
@@ -105,6 +115,13 @@ export class Game {
     this.#consult();
   }
 
+  #opponentThinker(): Thinker {
+    const level = LEVELS[this.opponent][this.level];
+    return this.opponent === "network"
+      ? { simulations: NETWORK_SIMULATIONS, round: level }
+      : { simulations: level };
+  }
+
   #consult(): void {
     clearTimeout(this.#replyTimer);
     this.analysis = null;
@@ -112,7 +129,7 @@ export class Game {
     const request: Request = {
       id: ++this.#requestId,
       moves: this.moves,
-      simulations: this.humanToMove ? HINT_SIMULATIONS : STRENGTHS[this.strength],
+      thinker: this.humanToMove ? { simulations: HINT_SIMULATIONS } : this.#opponentThinker(),
     };
     this.#worker?.postMessage(request);
   }
@@ -133,8 +150,10 @@ export class Game {
       return;
     }
     this.analysis = reply.analysis;
-    const winRate = reply.analysis.columns[reply.analysis.bestColumn]?.winRate ?? 0.5;
-    this.chance = this.humanToMove ? winRate : 1 - winRate;
+    // An untrained network has no idea who is ahead, so only the hints count.
+    if (this.humanToMove) {
+      this.chance = reply.analysis.columns[reply.analysis.bestColumn]?.winRate ?? 0.5;
+    }
     if (reply.done && !this.humanToMove) {
       const elapsed = performance.now() - this.#requestedAt;
       this.#replyTimer = setTimeout(
