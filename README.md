@@ -1,0 +1,35 @@
+# ConnectZero
+
+Four in a row against a Monte Carlo tree search, running entirely in your browser. You can watch it weigh every move as it thinks.
+
+The engine only knows the rules. It judges moves by playing them out in simulated games, with no opening book and no hand-written strategy.
+
+## Development
+
+You need Node 22.18 or newer, pnpm, and Rust from [rustup](https://rustup.rs), which installs the WebAssembly target on the first build.
+
+```bash
+pnpm install
+pnpm dev      # compile the engine and start the dev server
+pnpm test     # engine tests, then web tests
+pnpm check    # format, lint and type-check
+pnpm build    # static production build
+```
+
+The engine is compiled when `dev` starts. After changing Rust code, run `pnpm --filter web wasm` and reload.
+
+## How it fits together
+
+- `crates/engine`: the rules on bitboards, a plain search, and an AlphaZero search guided by a neural network. Plain Rust with no dependencies.
+- `crates/engine-wasm`: the functions the browser can call.
+- `crates/engine-py`: Python bindings that play many games at once, for training.
+- `training`: teaches the network through self-play. See its [README](training/README.md).
+- `apps/web`: a prerendered SvelteKit app. The engine runs in a Web Worker, so the page stays responsive while it thinks.
+
+## Deployment
+
+The site is static files on Cloudflare, configured in `apps/web/cloudflare.config.ts`.
+
+```bash
+pnpm --filter web run deploy
+```
