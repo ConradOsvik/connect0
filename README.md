@@ -1,5 +1,9 @@
 # ConnectZero
 
+**[Play it at connect0.osvik.dev](https://connect0.osvik.dev)**
+
+[![A finished game of four in a row, won by connect0](apps/web/static/share.png)](https://connect0.osvik.dev)
+
 Four in a row against an AI that taught itself the game, running entirely in your browser. You can watch it weigh every move as it thinks.
 
 There are two opponents, and neither has an opening book or hand-written strategy:
