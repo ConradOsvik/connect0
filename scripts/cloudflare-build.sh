@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The build command on Cloudflare, whose build machines come without Rust.
+set -euo pipefail
+
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+source "$HOME/.cargo/env"
+rustup toolchain install
+
+pnpm run build
