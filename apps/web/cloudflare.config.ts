@@ -5,6 +5,7 @@ export default defineConfig({
   worker: {
     name: "connect0",
     domains: ["connect0.osvik.dev"],
+    previewUrls: true, // for pull requests
     compatibilityDate: "2026-12-01",
   },
 });
