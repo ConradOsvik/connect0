@@ -1,0 +1,36 @@
+{
+  "name": "web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "wasm": "node ../../scripts/build-wasm.ts",
+    "dev": "vp run wasm && vp dev",
+    "build": "vp run wasm && vp build",
+    "preview": "vp preview",
+    "test": "vp run wasm && vp test run",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "deploy": "vp run build && cf deploy --prebuilt",
+    "prepare": "svelte-kit sync || echo ''"
+  },
+  "dependencies": {
+    "motion": "catalog:"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "catalog:",
+    "@fontsource-variable/unbounded": "catalog:",
+    "@sveltejs/adapter-cloudflare": "catalog:",
+    "@sveltejs/kit": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@types/node": "catalog:",
+    "cf": "catalog:",
+    "svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "typescript": "^6.0.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

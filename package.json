@@ -1,0 +1,27 @@
+{
+  "name": "connect0",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp run web#dev",
+    "build": "vp run web#build",
+    "test": "cargo test --release && vp run web#test",
+    "check": "vp check && vp run web#check"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "catalog:",
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

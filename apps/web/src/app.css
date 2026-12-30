@@ -1,0 +1,41 @@
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/unbounded";
+
+:root {
+  color-scheme: dark;
+  --board: #2340c7;
+  --hole: #14257d;
+  --hole-lit: #1a2f9b;
+  --hole-target: #5470f0;
+  --base: #0d1959;
+  --yellow: #ffc83d;
+  --coral: #ff7d69;
+  --text: #f5f7ff;
+  --text-soft: #c9d2ff;
+
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--board);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
