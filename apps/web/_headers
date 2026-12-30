@@ -1,0 +1,6 @@
+# SvelteKit lets browsers keep these files for a year without asking again. The rule
+# also covers missing files, so opening the site mid-deploy could break it for good.
+# Rules run in alphabetical order, and `:folder` puts this one after SvelteKit's.
+/app/immutable/:folder/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
