@@ -31,7 +31,7 @@ The engine is compiled when `dev` starts. After changing Rust code, run `pnpm --
 
 ## Deployment
 
-The site is static files on Cloudflare, configured in `apps/web/cloudflare.config.ts`. Every push to `main` is built with `scripts/cloudflare-build.sh` and deployed. To deploy by hand:
+The site is static files on Cloudflare, configured in `apps/web/cloudflare.config.ts`. Every push to `main` is tested, built and deployed with `scripts/cloudflare-build.sh`, and pull requests get a preview link. To deploy by hand:
 
 ```bash
 pnpm --filter web run deploy
