@@ -140,8 +140,18 @@
     padding: 0;
     border: 0;
     overflow: hidden;
-    background: var(--hole);
+    background: none;
     cursor: pointer;
+  }
+
+  /* The back of the board, seen through the holes. It stops short of the edges,
+     where rounding would let it show as a line between columns. */
+  .slot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hole);
+    mask: radial-gradient(circle closest-side, #000 90%, transparent 92%) 0 0 / 100% calc(100% / 6);
     transition: background-color 120ms;
   }
 
@@ -210,11 +220,12 @@
   }
 
   .landing {
+    clip-path: circle(46%);
     transition: background-color 120ms;
   }
 
   @media (hover: hover) {
-    .slot[aria-disabled="false"]:hover {
+    .slot[aria-disabled="false"]:hover::before {
       background: var(--hole-lit);
     }
 
@@ -230,7 +241,7 @@
   @media (prefers-reduced-motion: reduce) {
     .bar,
     .chance,
-    .slot,
+    .slot::before,
     .cell {
       transition: none;
     }
