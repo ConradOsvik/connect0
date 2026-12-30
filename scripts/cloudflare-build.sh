@@ -6,4 +6,5 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profil
 source "$HOME/.cargo/env"
 rustup toolchain install
 
-pnpm run build
+# Without the cache, tasks can see `CLOUDFLARE_PREVIEW_BUILD`, which is set for previews.
+pnpm exec vp run --no-cache web#build
