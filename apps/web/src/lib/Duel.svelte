@@ -11,16 +11,12 @@
   });
 </script>
 
-<div class="duel" role="img" aria-label="Chance of winning: you {you}%, connect0 {100 - you}%">
+<div role="img" aria-label="Chance of winning: you {you}%, connect0 {100 - you}%">
   <span class="numbers"><span>{you}%</span><span>{100 - you}%</span></span>
   <span class="bar" bind:this={bar}></span>
 </div>
 
 <style>
-  .duel {
-    max-width: 24rem;
-  }
-
   .numbers {
     display: flex;
     justify-content: space-between;

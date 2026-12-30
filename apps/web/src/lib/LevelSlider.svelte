@@ -53,7 +53,6 @@
     /* Matches the default level until the first animation runs. */
     --progress: 0.5;
     position: relative;
-    max-width: 24rem;
   }
 
   .track {

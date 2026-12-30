@@ -207,7 +207,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 24rem;
   }
 
   .status {
@@ -248,7 +247,6 @@
 
   .choice {
     display: flex;
-    max-width: 24rem;
     padding: 0.25rem;
     border-radius: 0.875rem;
     background: var(--hole);
@@ -382,6 +380,12 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  @media (min-width: 30rem) {
+    .side {
+      max-width: 24rem;
+    }
   }
 
   @media (min-width: 60rem) {
