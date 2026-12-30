@@ -1,9 +1,10 @@
 //! Python bindings for training. Games run side by side, so the network can
 //! evaluate one position from each of them in a single batch.
 
-use engine::{Board, COLS, Evaluation, GuidedSearch, ROWS, Rng, Search, Status};
+use engine::{Board, COLS, Evaluation, GuidedSearch, Network, ROWS, Rng, Search, Status};
 use numpy::{
-    PyArray1, PyArray2, PyArray4, PyArrayMethods, PyReadonlyArray1, PyReadonlyArray2, ToPyArray,
+    PyArray1, PyArray2, PyArray4, PyArrayMethods, PyReadonlyArray1, PyReadonlyArray2,
+    PyReadonlyArray4, ToPyArray,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -338,10 +339,39 @@ impl Match {
     }
 }
 
+/// Runs a published network the way the website does.
+#[pyfunction]
+fn evaluate<'py>(
+    py: Python<'py>,
+    network: &[u8],
+    positions: PyReadonlyArray4<f32>,
+) -> PyResult<(Bound<'py, PyArray2<f32>>, Bound<'py, PyArray1<f32>>)> {
+    let network = Network::from_bytes(network)
+        .ok_or_else(|| PyValueError::new_err("not a published network"))?;
+    let positions = positions.as_array();
+    if positions.shape()[1..] != [2, ROWS, COLS] {
+        return Err(PyValueError::new_err(
+            "positions must be (N, 2, ROWS, COLS)",
+        ));
+    }
+    let planes: Vec<f32> = positions.iter().copied().collect();
+    let (planes, _) = planes.as_chunks();
+    let answers: Vec<Evaluation> = planes
+        .iter()
+        .map(|planes| network.evaluate_planes(planes))
+        .collect();
+    let policy: Vec<f32> = answers.iter().flat_map(|answer| answer.policy).collect();
+    let win_rate: Vec<f32> = answers.iter().map(|answer| answer.win_rate).collect();
+    Ok((
+        policy.to_pyarray(py).reshape([answers.len(), COLS])?,
+        win_rate.to_pyarray(py),
+    ))
+}
+
 #[pymodule]
 mod connect0_engine {
     #[pymodule_export]
-    use super::{Match, SelfPlay};
+    use super::{Match, SelfPlay, evaluate};
 
     #[pymodule_export]
     const ROWS: usize = engine::ROWS;

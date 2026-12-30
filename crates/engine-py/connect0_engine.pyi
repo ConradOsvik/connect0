@@ -6,6 +6,9 @@ COLS: int
 
 Floats = NDArray[np.float32]
 
+def evaluate(network: bytes, positions: Floats) -> tuple[Floats, Floats]:
+    """Runs a published network the way the website does. Returns (policy, win_rate)."""
+
 class SelfPlay:
     """Many games at once, where the network plays both sides. Never runs out."""
 
