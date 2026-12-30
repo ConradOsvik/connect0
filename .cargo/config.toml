@@ -1,0 +1,3 @@
+# Every current browser has SIMD. It makes the network several times faster.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
