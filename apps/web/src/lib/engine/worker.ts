@@ -25,6 +25,8 @@ const REPORT_EVERY_MS = 80;
 /** Simulations between looks at the clock. The network is slower per simulation. */
 const BATCH = 500;
 const NETWORK_BATCH = 4;
+/** Slow phones move after this long, even if they have looked at fewer positions. */
+const NETWORK_LIMIT_MS = 2000;
 
 const networkUrls = import.meta.glob<string>("./networks/*.bin", {
   eager: true,
@@ -93,6 +95,7 @@ async function handle({ id, moves, thinker }: Request) {
   }
 
   const batch = round === undefined ? BATCH : NETWORK_BATCH;
+  const deadline = round === undefined ? Infinity : performance.now() + NETWORK_LIMIT_MS;
   let remaining = simulations;
   while (remaining > 0 && id === latest) {
     const reportAt = performance.now() + REPORT_EVERY_MS;
@@ -100,6 +103,9 @@ async function handle({ id, moves, thinker }: Request) {
       const count = Math.min(batch, remaining);
       ready.search(count);
       remaining -= count;
+    }
+    if (performance.now() >= deadline) {
+      remaining = 0;
     }
     reply({ type: "analysis", id, analysis: ready.analysis(), done: remaining === 0 });
     // Lets a newer request in, which then ends this loop.

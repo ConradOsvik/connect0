@@ -11,8 +11,8 @@ export const LEVELS: Record<Opponent, Array<number>> = {
   search: [100, 1000, 10_000, 100_000, 1_000_000],
 };
 
-/** The same as in training. */
-const NETWORK_SIMULATIONS = 100;
+/** Positions the network looks at per move. With the 100 from training, it misses traps. */
+const NETWORK_SIMULATIONS = 1600;
 
 /** Simulated games used to analyse the visitor's own options. */
 const HINT_SIMULATIONS = 200_000;

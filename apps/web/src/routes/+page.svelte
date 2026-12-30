@@ -109,7 +109,7 @@
             Training
             <Info label="About training">
               Rounds of practice against itself, about 700 games each. At 0 it knows only the rules.
-              It looks at 100 positions before each move.
+              It looks at 1,600 positions before each move.
             </Info>
           </h2>
           <LevelSlider
