@@ -7,6 +7,10 @@
   import LevelSlider from "#lib/LevelSlider.svelte";
   import { pushable } from "#lib/motion.ts";
 
+  const SITE = "https://connect0.osvik.dev";
+  const DESCRIPTION =
+    "Four in a row against an AI that taught itself the game, running in your browser.";
+
   const game = new Game();
   onMount(() => game.start());
 
@@ -33,10 +37,17 @@
 
 <svelte:head>
   <title>ConnectZero</title>
-  <meta
-    name="description"
-    content="Four in a row against a Monte Carlo tree search, running live in your browser."
-  />
+  <meta name="description" content={DESCRIPTION} />
+  <link rel="canonical" href="{SITE}/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{SITE}/" />
+  <meta property="og:title" content="ConnectZero" />
+  <meta property="og:description" content={DESCRIPTION} />
+  <meta property="og:image" content="{SITE}/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A finished game of four in a row, won by connect0" />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main>
