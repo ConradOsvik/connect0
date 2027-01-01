@@ -141,8 +141,8 @@
         <label><input type="checkbox" role="switch" bind:checked={showChances} />Win chances</label>
         <Info label="About win chances">
           Your chance of winning with each column, always estimated by plain search with
-          {HINT_SIMULATIONS.toLocaleString("en")} simulated games. Taller bars got more of those
-          games. On the AI's turn, you see the AI's estimates.
+          {HINT_SIMULATIONS.toLocaleString("en")} simulated games. A taller bar means that move was
+          tested more. On the AI's turn, you see the AI's estimates.
         </Info>
       </div>
       <div>
