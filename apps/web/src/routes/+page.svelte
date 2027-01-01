@@ -52,8 +52,8 @@
 
 <main>
   <header>
-    <h1>connect0</h1>
-    <Info label="About connect0">
+    <h1>ConnectZero</h1>
+    <Info label="About ConnectZero">
       Play against an AI that taught itself the game from nothing but the rules. It all runs in your
       browser.
     </Info>
