@@ -11,7 +11,7 @@
   });
 </script>
 
-<div role="img" aria-label="Chance of winning: you {you}%, connect0 {100 - you}%">
+<div role="img" aria-label="Chance of winning: you {you}%, AI {100 - you}%">
   <span class="numbers"><span>{you}%</span><span>{100 - you}%</span></span>
   <span class="bar" bind:this={bar}></span>
 </div>

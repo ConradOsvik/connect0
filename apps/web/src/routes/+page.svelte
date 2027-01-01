@@ -8,8 +8,8 @@
   import { pushable } from "#lib/motion.ts";
 
   const SITE = "https://connect0.osvik.dev";
-  const DESCRIPTION =
-    "Four in a row against an AI that taught itself the game, running in your browser.";
+  const REPOSITORY = "https://github.com/ConradOsvik/connect0";
+  const DESCRIPTION = "Play Connect 4 against an AI that learned by playing against itself.";
 
   const game = new Game();
   onMount(() => game.start());
@@ -25,7 +25,7 @@
       return "Draw";
     }
     if (game.over) {
-      return game.humanWon ? "You win" : "connect0 wins";
+      return game.humanWon ? "You win" : "AI wins";
     }
     return game.humanToMove ? "Your turn" : "Thinking";
   });
@@ -46,16 +46,16 @@
   <meta property="og:image" content="{SITE}/share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A finished game of four in a row, won by connect0" />
+  <meta property="og:image:alt" content="A finished game of Connect 4, won by the AI" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <main>
   <header>
-    <h1>connect0</h1>
-    <Info label="About connect0">
-      Play against an AI that taught itself the game from nothing but the rules. It all runs in your
-      browser.
+    <h1>ConnectZero</h1>
+    <Info label="About ConnectZero">
+      Play Connect 4 against an AI that learned by playing against itself. Inspired by AlphaZero,
+      DeepMind's chess and Go AI.
     </Info>
   </header>
 
@@ -73,7 +73,7 @@
           ></span>
           {status}
           {#if lastReply && game.canPlay}
-            <span class="visually-hidden">connect0 played column {lastReply.col + 1}</span>
+            <span class="visually-hidden">AI played column {lastReply.col + 1}</span>
           {/if}
         </p>
         <button
@@ -108,8 +108,8 @@
           <h2>
             Training
             <Info label="About training">
-              Rounds of practice against itself, about 700 games each. At 0 it knows only the rules.
-              It looks at 1,600 positions before each move.
+              How much the AI has practiced. Each round is about 700 games against itself. At 0, it
+              has never practiced.
             </Info>
           </h2>
           <LevelSlider
@@ -122,8 +122,8 @@
           <h2>
             Simulated games
             <Info label="About simulated games">
-              It never learns. Before each move it plays out this many games with random moves, and
-              picks the column that wins most.
+              This AI has no training. It tries out moves by playing random games from the current
+              position. More games make it stronger.
             </Info>
           </h2>
           <LevelSlider
@@ -140,15 +140,16 @@
       <div>
         <label><input type="checkbox" role="switch" bind:checked={showChances} />Win chances</label>
         <Info label="About win chances">
-          The chance of winning with each column, for whoever's turn it is. Taller bars were
-          explored more.
+          The percentage is your estimated chance of winning if you play that column. The taller the
+          bar, the more the computer looked into that move. On the AI's turn, you see the AI's
+          chances.
         </Info>
       </div>
       <div>
         <label>
           <input type="checkbox" role="switch" bind:checked={showPrediction} />Predicted moves
         </label>
-        <Info label="About predicted moves">The next four moves it expects, in order.</Info>
+        <Info label="About predicted moves">Shows how the next four moves will probably go.</Info>
       </div>
     </section>
 
@@ -159,10 +160,19 @@
           <span class="token human" aria-hidden="true"></span>You start
         </button>
         <button class="raised" {@attach pushable} onclick={() => game.restart(false)}>
-          <span class="token" aria-hidden="true"></span>It starts
+          <span class="token" aria-hidden="true"></span>AI starts
         </button>
       </div>
     </section>
+
+    <a class="source" href={REPOSITORY}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5a4.8 4.8 0 0 0-1 3.5v4M9 18c-4.51 2-5-2-7-2"
+        />
+      </svg>
+      View on GitHub
+    </a>
   </div>
 </main>
 
@@ -373,6 +383,22 @@
     opacity: 0.45;
     /* Also stops the hover and press effects. */
     pointer-events: none;
+  }
+
+  .source {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-soft);
+  }
+
+  .source:hover {
+    color: var(--text);
   }
 
   svg {
