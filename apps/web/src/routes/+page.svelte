@@ -45,7 +45,7 @@
   <meta property="og:image" content="{SITE}/share.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A finished game of four in a row, won by connect0" />
+  <meta property="og:image:alt" content="A finished game of Connect 4, won by the AI" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
