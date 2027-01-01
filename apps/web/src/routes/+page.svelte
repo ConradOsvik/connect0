@@ -8,8 +8,7 @@
   import { pushable } from "#lib/motion.ts";
 
   const SITE = "https://connect0.osvik.dev";
-  const DESCRIPTION =
-    "Four in a row against an AI that taught itself the game, running in your browser.";
+  const DESCRIPTION = "Play Connect 4 against an AI that learned by playing against itself.";
 
   const game = new Game();
   onMount(() => game.start());
@@ -25,7 +24,7 @@
       return "Draw";
     }
     if (game.over) {
-      return game.humanWon ? "You win" : "connect0 wins";
+      return game.humanWon ? "You win" : "AI wins";
     }
     return game.humanToMove ? "Your turn" : "Thinking";
   });
@@ -54,8 +53,8 @@
   <header>
     <h1>ConnectZero</h1>
     <Info label="About ConnectZero">
-      Play against an AI that taught itself the game from nothing but the rules. It all runs in your
-      browser.
+      Play Connect 4 against an AI that learned by playing against itself. Inspired by AlphaZero,
+      DeepMind's chess and Go AI.
     </Info>
   </header>
 
@@ -73,7 +72,7 @@
           ></span>
           {status}
           {#if lastReply && game.canPlay}
-            <span class="visually-hidden">connect0 played column {lastReply.col + 1}</span>
+            <span class="visually-hidden">AI played column {lastReply.col + 1}</span>
           {/if}
         </p>
         <button
@@ -108,8 +107,8 @@
           <h2>
             Training
             <Info label="About training">
-              Rounds of practice against itself, about 700 games each. At 0 it knows only the rules.
-              It looks at 1,600 positions before each move.
+              How much the AI has practiced. Each round is about 700 games against itself. At 0, it
+              has never practiced.
             </Info>
           </h2>
           <LevelSlider
@@ -122,8 +121,8 @@
           <h2>
             Simulated games
             <Info label="About simulated games">
-              It never learns. Before each move it plays out this many games with random moves, and
-              picks the column that wins most.
+              This AI has no training. It tries out moves by playing random games from the current
+              position. More games make it stronger.
             </Info>
           </h2>
           <LevelSlider
@@ -140,15 +139,16 @@
       <div>
         <label><input type="checkbox" role="switch" bind:checked={showChances} />Win chances</label>
         <Info label="About win chances">
-          The chance of winning with each column, for whoever's turn it is. Taller bars were
-          explored more.
+          The percentage is your estimated chance of winning if you play that column. The taller the
+          bar, the more the computer looked into that move. On the AI's turn, you see the AI's
+          chances.
         </Info>
       </div>
       <div>
         <label>
           <input type="checkbox" role="switch" bind:checked={showPrediction} />Predicted moves
         </label>
-        <Info label="About predicted moves">The next four moves it expects, in order.</Info>
+        <Info label="About predicted moves">Shows how the next four moves will probably go.</Info>
       </div>
     </section>
 
@@ -159,7 +159,7 @@
           <span class="token human" aria-hidden="true"></span>You start
         </button>
         <button class="raised" {@attach pushable} onclick={() => game.restart(false)}>
-          <span class="token" aria-hidden="true"></span>It starts
+          <span class="token" aria-hidden="true"></span>AI starts
         </button>
       </div>
     </section>
