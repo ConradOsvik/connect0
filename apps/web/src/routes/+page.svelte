@@ -8,6 +8,7 @@
   import { pushable } from "#lib/motion.ts";
 
   const SITE = "https://connect0.osvik.dev";
+  const REPOSITORY = "https://github.com/ConradOsvik/connect0";
   const DESCRIPTION = "Play Connect 4 against an AI that learned by playing against itself.";
 
   const game = new Game();
@@ -163,6 +164,15 @@
         </button>
       </div>
     </section>
+
+    <a class="source" href={REPOSITORY}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5a4.8 4.8 0 0 0-1 3.5v4M9 18c-4.51 2-5-2-7-2"
+        />
+      </svg>
+      View on GitHub
+    </a>
   </div>
 </main>
 
@@ -373,6 +383,22 @@
     opacity: 0.45;
     /* Also stops the hover and press effects. */
     pointer-events: none;
+  }
+
+  .source {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-soft);
+  }
+
+  .source:hover {
+    color: var(--text);
   }
 
   svg {
