@@ -2,7 +2,7 @@
   import { onMount } from "svelte";
   import Board from "#lib/Board.svelte";
   import Duel from "#lib/Duel.svelte";
-  import { Game, LEVELS } from "#lib/game.svelte.ts";
+  import { Game, HINT_SIMULATIONS, LEVELS } from "#lib/game.svelte.ts";
   import Info from "#lib/Info.svelte";
   import LevelSlider from "#lib/LevelSlider.svelte";
   import { pushable } from "#lib/motion.ts";
@@ -140,9 +140,9 @@
       <div>
         <label><input type="checkbox" role="switch" bind:checked={showChances} />Win chances</label>
         <Info label="About win chances">
-          The percentage is your estimated chance of winning if you play that column. The taller the
-          bar, the more the computer looked into that move. On the AI's turn, you see the AI's
-          chances.
+          Your chance of winning with each column, always estimated by plain search with
+          {HINT_SIMULATIONS.toLocaleString("en")} simulated games. Taller bars got more of those
+          games. On the AI's turn, you see the AI's estimates.
         </Info>
       </div>
       <div>
