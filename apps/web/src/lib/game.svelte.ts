@@ -15,7 +15,7 @@ export const LEVELS: Record<Opponent, Array<number>> = {
 const NETWORK_SIMULATIONS = 1600;
 
 /** Simulated games used to analyse the visitor's own options. */
-const HINT_SIMULATIONS = 200_000;
+export const HINT_SIMULATIONS = 200_000;
 
 /** Lets the visitor's disc land before the reply, even when the search is instant. */
 const MIN_THINKING_MS = 700;
